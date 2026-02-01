@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google</title>
+    <!-- Importing a cute Anime-style font -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-bg: #fff0f3;
+            --pink-main: #ff4d6d;
+            --pink-secondary: #ff85a1;
+            --text-color: #4a4a4a;
+        }
+
+        * { box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+        body, html { margin: 0; padding: 0; background: #fff; overflow-x: hidden; }
+
+        /* GOOGLE PAGE */
+        #google-page {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            height: 100vh; background: white;
+        }
+        .g-logo { width: 270px; margin-bottom: 25px; }
+        .search-box {
+            width: 90%; max-width: 580px; padding: 12px 20px;
+            border: 1px solid #dfe1e5; border-radius: 24px; font-size: 16px; outline: none;
+        }
+        .search-box:hover { box-shadow: 0 1px 6px rgba(32,33,36,0.28); }
+        .g-btns { margin-top: 25px; }
+        .g-btn {
+            background: #f8f9fa; border: 1px solid #f8f9fa; color: #3c4043;
+            padding: 10px 20px; border-radius: 4px; cursor: pointer; margin: 0 5px;
+        }
+
+        /* SURPRISE HUB */
+        #hub-page { display: none; background: var(--pink-bg); min-height: 100vh; padding: 20px; text-align: center; }
+        .header-img { width: 180px; height: 180px; border-radius: 50%; border: 5px solid white; object-fit: cover; margin-top: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        h1 { color: var(--pink-main); margin-top: 15px; }
+
+        .calendar {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px; max-width: 900px; margin: 30px auto;
+        }
+        .day-card {
+            background: white; border-radius: 15px; padding: 20px;
+            cursor: pointer; transition: 0.3s; position: relative;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .day-card.locked { filter: grayscale(1); opacity: 0.6; cursor: not-allowed; }
+        .day-card.unlocked:hover { transform: scale(1.05); border: 2px solid var(--pink-main); }
+        .day-card .icon { font-size: 2.5rem; display: block; }
+        .day-card .date-label { font-size: 0.8rem; color: #888; margin-top: 5px; }
+
+        /* MODAL POPUP */
+        #modal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); z-index: 1000; justify-content: center; align-items: center;
+        }
+        .modal-content {
+            background: white; width: 90%; max-width: 450px; border-radius: 20px;
+            padding: 30px; text-align: center; position: relative; animation: popUp 0.3s ease;
+        }
+        @keyframes popUp { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #aaa; }
+        
+        /* SPECIFIC DAY STYLES */
+        .anime-gif { width: 100%; border-radius: 10px; margin: 15px 0; }
+        .btn-action { background: var(--pink-main); color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; }
+        #noBtn { position: absolute; transition: 0.2s ease; }
+        
+        /* SUCCESS ANIMATION */
+        .hearts { font-size: 2rem; color: var(--pink-main); }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: GOOGLE -->
+    <div id="google-page">
+        <img src="https://www.google.com/images/branding/googlelogo/2x/googlelogo_color_272x92dp.png" class="g-logo">
+        <input type="text" id="searchInput" class="search-box" placeholder="Search for something special...">
+        <div class="g-btns">
+            <button class="g-btn" onclick="enterHub()">Google Search</button>
+            <button class="g-btn" onclick="enterHub()">I'm Feeling Lucky</button>
+        </div>
+    </div>
+
+    <!-- STAGE 2: THE ANIME SURPRISE HUB -->
+    <div id="hub-page">
+        <!-- Rintaro & Waguri Main Pic -->
+        <img src="https://i.pinimg.com/736x/21/72/7a/21727a29e71060934988e040995c8052.jpg" class="header-img">
+        <h1>For My Favorite Person ❤️</h1>
+        <p>A little surprise for every day of Valentine's Week...</p>
+
+        <div class="calendar">
+            <div class="day-card" id="day7" onclick="showDay(7)">
+                <span class="icon">🌹</span> Feb 7: Rose Day
+            </div>
+            <div class="day-card" id="day8" onclick="showDay(8)">
+                <span class="icon">💍</span> Feb 8: Propose Day
+            </div>
+            <div class="day-card" id="day9" onclick="showDay(9)">
+                <span class="icon">🍫</span> Feb 9: Chocolate Day
+            </div>
+            <div class="day-card" id="day10" onclick="showDay(10)">
+                <span class="icon">🧸</span> Feb 10: Teddy Day
+            </div>
+            <div class="day-card" id="day11" onclick="showDay(11)">
+                <span class="icon">🤝</span> Feb 11: Promise Day
+            </div>
+            <div class="day-card" id="day12" onclick="showDay(12)">
+                <span class="icon">🤗</span> Feb 12: Hug Day
+            </div>
+            <div class="day-card" id="day13" onclick="showDay(13)">
+                <span class="icon">😘</span> Feb 13: Kiss Day
+            </div>
+            <div class="day-card" id="day14" onclick="showDay(14)">
+                <span class="icon">💝</span> Feb 14: Valentine's
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP SYSTEM -->
+    <div id="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION ---
+        const TEST_MODE = true; // CHANGE THIS TO false BEFORE SENDING TO HER
+        
+        function enterHub() {
+            document.getElementById('google-page').style.display = 'none';
+            document.getElementById('hub-page').style.display = 'block';
+            checkDates();
+        }
+
+        function checkDates() {
+            const today = new Date();
+            const currentMonth = today.getMonth(); // 1 = Feb
+            const currentDate = today.getDate();
+
+            for (let d = 7; d <= 14; d++) {
+                const card = document.getElementById(`day${d}`);
+                // If it's Feb and the day has arrived OR if test mode is on
+                if (TEST_MODE || (currentMonth === 1 && currentDate >= d)) {
+                    card.classList.add('unlocked');
+                    card.classList.remove('locked');
+                } else {
+                    card.classList.add('locked');
+                }
+            }
+        }
+
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+        function showDay(day) {
+            const card = document.getElementById(`day${day}`);
+            if (card.classList.contains('locked')) {
+                alert("Rintaro says: Not yet! You have to wait for the right day. ✨");
+                return;
+            }
+
+            const modal = document.getElementById('modal');
+            const body = document.getElementById('modal-body');
+            modal.style.display = 'flex';
+
+            // CONTENT LOGIC FOR EACH DAY
+            if (day === 7) {
+                body.innerHTML = `
+                    <h2>Happy Rose Day! 🌹</h2>
+                    <img class="anime-gif" src="https://media.tenor.com/791-E2M66YAAAAAC/kaoru-hana-wa-rin-to-saku-rintaro-tsumugi.gif">
+                    <p>Picking a virtual red rose for you because you are my Waguri!</p>
+                    <button class="btn-action" onclick="closeModal()">Accept Rose</button>
+                `;
+            } 
+            else if (day === 8) {
+                body.innerHTML = `
+                    <h2>Propose Day 💍</h2>
+                    <img class="anime-gif" src="https://media.tenor.com/97y4m-2M-EAAAAAd/kaoru-hana-wa-rin-to-saku-rintaro-tsumugi.gif">
+                    <p>I may not be as cool as Rintaro, but my heart is just as loud. Will you stay by my side?</p>
+                    <button class="btn-action" onclick="alert('Yay! ❤️')">I will!</button>
+                `;
+            }
+            else if (day === 9) {
+                body.innerHTML = `
+                    <h2>Chocolate Day 🍫</h2>
+                    <p>Which chocolate are you?</p>
+                    <button class="btn-action" onclick="alert('Sweet and soft, just like you!')">Milk Chocolate</button>
+                    <button class="btn-action" onclick="alert('Strong and sophisticated!')">Dark Chocolate</button>
+                    <img class="anime-gif" src="https://media.tenor.com/7vY6L5v-8oAAAAAC/anime-chocolate.gif">
+                `;
+            }
+            else if (day === 10) {
+                body.innerHTML = `
+                    <h2>Teddy Day 🧸</h2>
+                    <p>A big virtual hug coming your way!</p>
+                    <img class="anime-gif" src="https://media.tenor.com/yG_mY1tV9mYAAAAC/anime-hug.gif">
+                    <button class="btn-action" onclick="closeModal()">Snuggle</button>
+                `;
+            }
+            else if (day === 11) {
+                body.innerHTML = `
+                    <h2>Promise Day 🤝</h2>
+                    <p>Write a promise to me:</p>
+                    <input type="text" class="search-box" placeholder="I promise to..." id="promiseInput"><br><br>
+                    <button class="btn-action" onclick="alert('Promise Locked! ❤️')">Promise</button>
+                `;
+            }
+            else if (day === 12) {
+                body.innerHTML = `
+                    <h2>Hug Day 🤗</h2>
+                    <p>Sending the warmest Rintaro-style hug!</p>
+                    <img class="anime-gif" src="https://media.tenor.com/p9fP_S6H8EAAAAAC/kaoru-hana.gif">
+                `;
+            }
+            else if (day === 13) {
+                body.innerHTML = `
+                    <h2>Kiss Day 😘</h2>
+                    <img class="anime-gif" src="https://media.tenor.com/8m_F0z5_u0kAAAAC/anime-kiss.gif">
+                    <p>A little blush for you!</p>
+                `;
+            }
+            else if (day === 14) {
+                body.innerHTML = `
+                    <div id="final-quest">
+                        <h2 style="color:#ff4d6d">Will you be my Valentine for 2025? ❤️</h2>
+                        <div style="margin-top:50px; height: 150px;">
+                            <button class="btn-action" style="font-size:1.5rem;" onclick="finish()">YES</button>
+                            <button id="noBtn" class="g-btn" onmouseover="moveNo()">No</button>
+                        </div>
+                        <img class="anime-gif" src="https://media.tenor.com/H0V16801900AAAAC/kaoru-hana-wa-rin-to-saku.gif">
+                    </div>
+                `;
+            }
+        }
+
+        // THE "NO" BUTTON TRICK
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 50);
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+            noBtn.style.position = 'fixed';
+        }
+
+        function finish() {
+            document.getElementById('modal-body').innerHTML = `
+                <h1 class="hearts">❤️ SUCCESS! ❤️</h1>
+                <p>You're stuck with me now! Happy Valentine's Day!</p>
+                <img class="anime-gif" src="https://media.tenor.com/vH97N0j_k_AAAAAC/kaoru-hana-wa-rin-to-saku-rintaro-tsumugi.gif">
+                <button class="btn-action" onclick="closeModal()">I Love You!</button>
+            `;
+        }
+
+        // Handle Enter key for search
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') enterHub();
+        });
+    </script>
+</body>
+</html>
